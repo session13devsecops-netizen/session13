@@ -1,0 +1,485 @@
+    1  git config --l
+    2  code
+    3  code
+    4  mkdir exercice1.html
+    5  mkdir exercice1.js
+    6  mkdir exercice1.css
+    7  git init
+    8  ls
+    9  git log
+   10  cd pratique2Git/
+   11  git log
+   12  cd ..
+   13  cls
+   14  clear
+   15  mkdir myWebApp
+   16  ls 
+   17  cd myWebApp/
+   18  clear
+   19  pwd
+   20  git init
+   21  git status
+   22  touch monPremierCommit.txt
+   23  touch monDeuxiemeCommit.txt
+   24  git status
+   25  git add .
+   26  git status
+   27  git commit --m "mon premier commit"
+   28  git status
+   29  git log
+   30  code .
+   31  exit
+   32  git status
+   33  git status
+   34  git add .
+   35  git commit --m "mon deuxieme commit"
+   36  git status
+   37  git log
+   38  clear
+   39  git log
+   40  touch montroisiemecommit.txt
+   41  git status
+   42  git add .
+   43  git commit  -m "mon troisieme commit"
+   44  git status
+   45  clear
+   46  git log
+   47  history 
+   48  git history 9
+   49  git 9
+   50  9
+   51  clear
+   52  git log
+   53  git checkout 942c6c5b86fa7a1dd2d2554e4df75160017298d8
+   54  git checkout master
+   55  clear
+   56  git branch branchLogin
+   57  git branch
+   58  git switch branchLogin 
+   59  git branch 
+   60  git checkout branchLogin 
+   61  vi montroisiemecommit.txt 
+   62  git status 
+   63  git add .
+   64  git add .
+   65  git commit --m "mes modifications sur branchLogin"
+   66  git checkout master 
+   67  git checkout branchLogin 
+   68  git merge branchLogin master git status
+   69  git status
+   70  git checkout  master 
+   71  git checkout branchLogin 
+   72  git checkout master 
+   73  git merge branchLogin master 
+   74  git remote add origin https://github.com/coursxml/myWebApp.git
+   75  git remote add origin https://github.com/coursxml/myWebApp.git
+   76  git branch -M main
+   77  git push -u origin main
+   78  git push -u origin main
+   79  git status
+   80  clone https://github.com/NBfer/MyWebApp.git
+   81  git clone https://github.com/NBfer/MyWebApp.git
+   82  git switch MyWebApp/
+   83  ls
+   84  cd MyWebApp/
+   85  ls
+   86  rm cinquiemeCommit.txt 
+   87  git add .
+   88  git commit --m "ceci est un essi"
+   89  git merge MyWebApp master
+   90  git add .
+   91  git merge MyWebApp main
+   92  ls
+   93  rm premierCommit.txt 
+   94  rm quatriemeCommit 
+   95  git add .
+   96  git stash
+   97  git push 
+   98  git commit --m "essai"
+   99  git add .
+  100  git stash pop
+  101  git commit --m "essai"
+  102  git merge 
+  103  git merge origin/main 
+  104  git pull
+  105  git push  main 
+  106  cd  ..
+  107  git merge
+  108  ls
+  109  cd MyWebApp/
+  110  ls
+  111  git switch main 
+  112  git push 
+  113  exit
+  114  #!/usr/bin/env bash
+  115  NODE_VERSION=$(node --version)
+  116  if [[ $NODE_VERSION == "v8."* ]]; then     node build/src/destreamer.js "$@"; else     node --max-http-header-size 32768 build/src/destreamer.js "$@"; fi
+  117  #!/usr/bin/env bash
+  118  NODE_VERSION=$(node --version)
+  119  if [[ $NODE_VERSION == "v8."* ]]; then     node build/src/destreamer.js "$@"; else     node --max-http-header-size 32768 build/src/destreamer.js "$@"; fi
+  120  #!/usr/bin/env bash
+  121  NODE_VERSION=$(node --version)
+  122  if [[ $NODE_VERSION == "v8."* ]]; then     node build/src/destreamer.js "$@"; else     node --max-http-header-size 32768 build/src/destreamer.js "$@"; fi
+  123  #!/usr/bin/env bash
+  124  NODE_VERSION=$(node --version)
+  125  if [[ $NODE_VERSION == "v8."* ]]; then     node build/src/destreamer.js "$@"; else     node --max-http-header-size 32768 build/src/destreamer.js "$@"; fi
+  126  #!/usr/bin/env bash
+  127  # Licensed to the Apache Software Foundation (ASF) under one or more
+  128  # contributor license agreements.  See the NOTICE file distributed with
+  129  # this work for additional information regarding copyright ownership.
+  130  # The ASF licenses this file to You under the Apache License, Version 2.0
+  131  # (the "License"); you may not use this file except in compliance with
+  132  # the License.  You may obtain a copy of the License at
+  133  #
+  134  #     http://www.apache.org/licenses/LICENSE-2.0
+  135  #
+  136  # Unless required by applicable law or agreed to in writing, software
+  137  # distributed under the License is distributed on an "AS IS" BASIS,
+  138  # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  139  # See the License for the specific language governing permissions and
+  140  # limitations under the License.
+  141  #
+  142  # This script cleans up old transaction logs and snapshots
+  143  #
+  144  #
+  145  # If this scripted is run out of /usr/bin or some other system bin directory
+  146  # it should be linked to and not copied. Things like java jar files are found
+  147  # relative to the canonical path of this script.
+  148  #
+  149  # use POSIX interface, symlink is followed automatically
+  150  ZOOBIN="${BASH_SOURCE-$0}"
+  151  ZOOBIN="$(dirname "${ZOOBIN}")"
+  152  ZOOBINDIR="$(cd "${ZOOBIN}"; pwd)"
+  153  if [ -e "$ZOOBIN/../libexec/zkEnv.sh" ]; then   . "$ZOOBINDIR"/../libexec/zkEnv.sh; else   . "$ZOOBINDIR"/zkEnv.sh; fi
+  154  ZOODATADIR="$(grep "^[[:space:]]*dataDir=" "$ZOOCFG" | sed -e 's/.*=//')"
+  155  ZOODATALOGDIR="$(grep "^[[:space:]]*dataLogDir=" "$ZOOCFG" | sed -e 's/.*=//')"
+  156  ZOO_LOG_FILE=zookeeper-$USER-cleanup-$HOSTNAME.log
+  157  if [ "x$ZOODATALOGDIR" = "x" ]; then "$JAVA" "-Dzookeeper.log.dir=${ZOO_LOG_DIR}" "-Dzookeeper.log.file=${ZOO_LOG_FILE}"      -cp "$CLASSPATH" $JVMFLAGS      org.apache.zookeeper.server.PurgeTxnLog "$ZOODATADIR" $*; else "$JAVA" "-Dzookeeper.log.dir=${ZOO_LOG_DIR}" "-Dzookeeper.log.file=${ZOO_LOG_FILE}"      -cp "$CLASSPATH" $JVMFLAGS      org.apache.zookeeper.server.PurgeTxnLog "$ZOODATALOGDIR" "$ZOODATADIR" $*; fi
+  158  #!/usr/bin/env bash
+  159  # Licensed to the Apache Software Foundation (ASF) under one or more
+  160  # contributor license agreements.  See the NOTICE file distributed with
+  161  # this work for additional information regarding copyright ownership.
+  162  # The ASF licenses this file to You under the Apache License, Version 2.0
+  163  # (the "License"); you may not use this file except in compliance with
+  164  # the License.  You may obtain a copy of the License at
+  165  #
+  166  #     http://www.apache.org/licenses/LICENSE-2.0
+  167  #
+  168  # Unless required by applicable law or agreed to in writing, software
+  169  # distributed under the License is distributed on an "AS IS" BASIS,
+  170  # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  171  # See the License for the specific language governing permissions and
+  172  # limitations under the License.
+  173  #
+  174  # This script cleans up old transaction logs and snapshots
+  175  #
+  176  #
+  177  # If this scripted is run out of /usr/bin or some other system bin directory
+  178  # it should be linked to and not copied. Things like java jar files are found
+  179  # relative to the canonical path of this script.
+  180  #
+  181  # use POSIX interface, symlink is followed automatically
+  182  ZOOBIN="${BASH_SOURCE-$0}"
+  183  ZOOBIN="$(dirname "${ZOOBIN}")"
+  184  ZOOBINDIR="$(cd "${ZOOBIN}"; pwd)"
+  185  if [ -e "$ZOOBIN/../libexec/zkEnv.sh" ]; then   . "$ZOOBINDIR"/../libexec/zkEnv.sh; else   . "$ZOOBINDIR"/zkEnv.sh; fi
+  186  ZOODATADIR="$(grep "^[[:space:]]*dataDir=" "$ZOOCFG" | sed -e 's/.*=//')"
+  187  ZOODATALOGDIR="$(grep "^[[:space:]]*dataLogDir=" "$ZOOCFG" | sed -e 's/.*=//')"
+  188  ZOO_LOG_FILE=zookeeper-$USER-cleanup-$HOSTNAME.log
+  189  if [ "x$ZOODATALOGDIR" = "x" ]; then "$JAVA" "-Dzookeeper.log.dir=${ZOO_LOG_DIR}" "-Dzookeeper.log.file=${ZOO_LOG_FILE}"      -cp "$CLASSPATH" $JVMFLAGS      org.apache.zookeeper.server.PurgeTxnLog "$ZOODATADIR" $*; else "$JAVA" "-Dzookeeper.log.dir=${ZOO_LOG_DIR}" "-Dzookeeper.log.file=${ZOO_LOG_FILE}"      -cp "$CLASSPATH" $JVMFLAGS      org.apache.zookeeper.server.PurgeTxnLog "$ZOODATALOGDIR" "$ZOODATADIR" $*; fi
+  190  #!/usr/bin/env bash
+  191  # Licensed to the Apache Software Foundation (ASF) under one or more
+  192  # contributor license agreements.  See the NOTICE file distributed with
+  193  # this work for additional information regarding copyright ownership.
+  194  # The ASF licenses this file to You under the Apache License, Version 2.0
+  195  # (the "License"); you may not use this file except in compliance with
+  196  # the License.  You may obtain a copy of the License at
+  197  #
+  198  #     http://www.apache.org/licenses/LICENSE-2.0
+  199  #
+  200  # Unless required by applicable law or agreed to in writing, software
+  201  # distributed under the License is distributed on an "AS IS" BASIS,
+  202  # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  203  # See the License for the specific language governing permissions and
+  204  # limitations under the License.
+  205  #
+  206  # This script cleans up old transaction logs and snapshots
+  207  #
+  208  #
+  209  # If this scripted is run out of /usr/bin or some other system bin directory
+  210  # it should be linked to and not copied. Things like java jar files are found
+  211  # relative to the canonical path of this script.
+  212  #
+  213  # use POSIX interface, symlink is followed automatically
+  214  ZOOBIN="${BASH_SOURCE-$0}"
+  215  ZOOBIN="$(dirname "${ZOOBIN}")"
+  216  ZOOBINDIR="$(cd "${ZOOBIN}"; pwd)"
+  217  if [ -e "$ZOOBIN/../libexec/zkEnv.sh" ]; then   . "$ZOOBINDIR"/../libexec/zkEnv.sh; else   . "$ZOOBINDIR"/zkEnv.sh; fi
+  218  ZOODATADIR="$(grep "^[[:space:]]*dataDir=" "$ZOOCFG" | sed -e 's/.*=//')"
+  219  ZOODATALOGDIR="$(grep "^[[:space:]]*dataLogDir=" "$ZOOCFG" | sed -e 's/.*=//')"
+  220  ZOO_LOG_FILE=zookeeper-$USER-cleanup-$HOSTNAME.log
+  221  if [ "x$ZOODATALOGDIR" = "x" ]; then "$JAVA" "-Dzookeeper.log.dir=${ZOO_LOG_DIR}" "-Dzookeeper.log.file=${ZOO_LOG_FILE}"      -cp "$CLASSPATH" $JVMFLAGS      org.apache.zookeeper.server.PurgeTxnLog "$ZOODATADIR" $*; else "$JAVA" "-Dzookeeper.log.dir=${ZOO_LOG_DIR}" "-Dzookeeper.log.file=${ZOO_LOG_FILE}"      -cp "$CLASSPATH" $JVMFLAGS      org.apache.zookeeper.server.PurgeTxnLog "$ZOODATALOGDIR" "$ZOODATADIR" $*; fi
+  222  #!/usr/bin/env bash
+  223  # Licensed to the Apache Software Foundation (ASF) under one or more
+  224  # contributor license agreements.  See the NOTICE file distributed with
+  225  # this work for additional information regarding copyright ownership.
+  226  # The ASF licenses this file to You under the Apache License, Version 2.0
+  227  # (the "License"); you may not use this file except in compliance with
+  228  # the License.  You may obtain a copy of the License at
+  229  #
+  230  #     http://www.apache.org/licenses/LICENSE-2.0
+  231  #
+  232  # Unless required by applicable law or agreed to in writing, software
+  233  # distributed under the License is distributed on an "AS IS" BASIS,
+  234  # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  235  # See the License for the specific language governing permissions and
+  236  # limitations under the License.
+  237  #
+  238  # If this scripted is run out of /usr/bin or some other system bin directory
+  239  # it should be linked to and not copied. Things like java jar files are found
+  240  # relative to the canonical path of this script.
+  241  #
+  242  # use POSIX interface, symlink is followed automatically
+  243  ZOOBIN="${BASH_SOURCE-$0}"
+  244  ZOOBIN="$(dirname "${ZOOBIN}")"
+  245  ZOOBINDIR="$(cd "${ZOOBIN}"; pwd)"
+  246  if [ -e "$ZOOBIN/../libexec/zkEnv.sh" ]; then   . "$ZOOBINDIR"/../libexec/zkEnv.sh; else   . "$ZOOBINDIR"/zkEnv.sh; fi
+  247  # See the following page for extensive details on setting
+  248  # up the JVM to accept JMX remote management:
+  249  # http://java.sun.com/javase/6/docs/technotes/guides/management/agent.html
+  250  # by default we allow local JMX connections
+  251  if [ "x$JMXLOCALONLY" = "x" ]; then     JMXLOCALONLY=false; fi
+  252  if [ "x$JMXDISABLE" = "x" ] || [ "$JMXDISABLE" = 'false' ]; then   echo "ZooKeeper JMX enabled by default" >&2;   if [ "x$JMXPORT" = "x" ];   then
+  253      ZOOMAIN="-Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.local.only=$JMXLOCALONLY org.apache.zookeeper.server.quorum.QuorumPeerMain";   else     if [ "x$JMXAUTH" = "x" ];     then       JMXAUTH=false;     fi;     if [ "x$JMXSSL" = "x" ];     then       JMXSSL=false;     fi;     if [ "x$JMXLOG4J" = "x" ];     then       JMXLOG4J=true;     fi;     echo "ZooKeeper remote JMX Port set to $JMXPORT" >&2;     echo "ZooKeeper remote JMX authenticate set to $JMXAUTH" >&2;     echo "ZooKeeper remote JMX ssl set to $JMXSSL" >&2;     echo "ZooKeeper remote JMX log4j set to $JMXLOG4J" >&2;     if [ "x$JMXHOSTNAME" = "x" ];     then       ZOOMAIN="-Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=$JMXPORT -Dcom.sun.management.jmxremote.authenticate=$JMXAUTH -Dcom.sun.management.jmxremote.ssl=$JMXSSL -Dzookeeper.jmx.log4j.disable=$JMXLOG4J org.apache.zookeeper.server.quorum.QuorumPeerMain";     else       echo "ZooKeeper remote JMX Hostname set to $JMXHOSTNAME" >&2;       ZOOMAIN="-Dcom.sun.management.jmxremote -Djava.rmi.server.hostname=$JMXHOSTNAME -Dcom.sun.management.jmxremote.port=$JMXPORT -Dcom.sun.management.jmxremote.authenticate=$JMXAUTH -Dcom.sun.management.jmxremote.ssl=$JMXSSL -Dzookeeper.jmx.log4j.disable=$JMXLOG4J org.apache.zookeeper.server.quorum.QuorumPeerMain";     fi;   fi; else     echo "JMX disabled by user request" >&2;     ZOOMAIN="org.apache.zookeeper.server.quorum.QuorumPeerMain"; fi
+  254  if [ "x$SERVER_JVMFLAGS" != "x" ]; then     JVMFLAGS="$SERVER_JVMFLAGS $JVMFLAGS"; fi
+  255  if [ "x$2" != "x" ]; then     ZOOCFG="$ZOOCFGDIR/$2"; fi
+  256  # if we give a more complicated path to the config, don't screw around in $ZOOCFGDIR
+  257  if [ "x$(dirname "$ZOOCFG")" != "x$ZOOCFGDIR" ]; then     ZOOCFG="$2"; fi
+  258  if $cygwin; then     ZOOCFG=`cygpath -wp "$ZOOCFG"`
+  259      KILL=/bin/kill; else     KILL=kill; fi
+  260  echo "Using config: $ZOOCFG" >&2
+  261  case "$OSTYPE" in *solaris*)   GREP=/usr/xpg4/bin/grep;   ;; *)   GREP=grep;   ;; esac
+  262  ZOO_DATADIR="$($GREP "^[[:space:]]*dataDir" "$ZOOCFG" | sed -e 's/.*=//')"
+  263  ZOO_DATADIR="$(echo -e "${ZOO_DATADIR}" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+  264  ZOO_DATALOGDIR="$($GREP "^[[:space:]]*dataLogDir" "$ZOOCFG" | sed -e 's/.*=//')"
+  265  # iff autocreate is turned off and the datadirs don't exist fail
+  266  # immediately as we can't create the PID file, etc..., anyway.
+  267  if [ -n "$ZOO_DATADIR_AUTOCREATE_DISABLE" ]; then     if [ ! -d "$ZOO_DATADIR/version-2" ]; then         echo "ZooKeeper data directory is missing at $ZOO_DATADIR fix the path or run initialize";         exit 1;     fi     if [ -n "$ZOO_DATALOGDIR" ] && [ ! -d "$ZOO_DATALOGDIR/version-2" ]; then         echo "ZooKeeper txnlog directory is missing at $ZOO_DATALOGDIR fix the path or run initialize";         exit 1;     fi;     ZOO_DATADIR_AUTOCREATE="-Dzookeeper.datadir.autocreate=false"; fi
+  268  if [ -z "$ZOOPIDFILE" ]; then     if [ ! -d "$ZOO_DATADIR" ]; then         mkdir -p "$ZOO_DATADIR";     fi;     ZOOPIDFILE="$ZOO_DATADIR/zookeeper_server.pid"; else
+  269      mkdir -p "$(dirname "$ZOOPIDFILE")"; fi
+  270  if [ ! -w "$ZOO_LOG_DIR" ] ; then mkdir -p "$ZOO_LOG_DIR"; fi
+  271  ZOO_LOG_FILE=${ZOO_LOG_FILE:-zookeeper-$USER-server-$HOSTNAME.log}
+  272  _ZOO_DAEMON_OUT="$ZOO_LOG_DIR/zookeeper-$USER-server-$HOSTNAME.out"
+  273  case $1 in start)     echo  -n "Starting zookeeper ... ";     if [ -f "$ZOOPIDFILE" ]; then       if kill -0 `cat "$ZOOPIDFILE"` > /dev/null 2>&1; then          echo $command already running as process `cat "$ZOOPIDFILE"`.;          exit 1;       fi;     fi;     nohup "$JAVA" $ZOO_DATADIR_AUTOCREATE "-Dzookeeper.log.dir=${ZOO_LOG_DIR}"     "-Dzookeeper.log.file=${ZOO_LOG_FILE}"     -XX:+HeapDumpOnOutOfMemoryError -XX:OnOutOfMemoryError='kill -9 %p'     -cp "$CLASSPATH" $JVMFLAGS $ZOOMAIN "$ZOOCFG" > "$_ZOO_DAEMON_OUT" 2>&1 < /dev/null &     if [ $? -eq 0 ];     then       case "$OSTYPE" in       *solaris*)         /bin/echo "${!}\\c" > "$ZOOPIDFILE";         ;;       aix*)         /bin/echo "$!\c" > "$ZOOPIDFILE";         ;;       *)         /bin/echo -n $! > "$ZOOPIDFILE";         ;;       esac;       if [ $? -eq 0 ];       then         sleep 1;         pid=$(cat "${ZOOPIDFILE}");         if ps -p "${pid}" > /dev/null 2>&1; then           echo STARTED;         else           echo FAILED TO START;           exit 1;         fi;       else         echo FAILED TO WRITE PID;         exit 1;       fi;     else       echo SERVER DID NOT START;       exit 1;     fi;     ;; start-foreground);     ZOO_CMD=(exec "$JAVA");     if [ "${ZOO_NOEXEC}" != "" ]; then       ZOO_CMD=("$JAVA");     fi;     "${ZOO_CMD[@]}" $ZOO_DATADIR_AUTOCREATE "-Dzookeeper.log.dir=${ZOO_LOG_DIR}"     "-Dzookeeper.log.file=${ZOO_LOG_FILE}"     -XX:+HeapDumpOnOutOfMemoryError -XX:OnOutOfMemoryError='kill -9 %p'     -cp "$CLASSPATH" $JVMFLAGS $ZOOMAIN "$ZOOCFG";     ;; print-cmd);     echo "\"$JAVA\" $ZOO_DATADIR_AUTOCREATE -Dzookeeper.log.dir=\"${ZOO_LOG_DIR}\" \
+  274      -Dzookeeper.log.file=\"${ZOO_LOG_FILE}\" \
+  275      -XX:+HeapDumpOnOutOfMemoryError -XX:OnOutOfMemoryError='kill -9 %p' \
+  276      -cp \"$CLASSPATH\" $JVMFLAGS $ZOOMAIN \"$ZOOCFG\" > \"$_ZOO_DAEMON_OUT\" 2>&1 < /dev/null";     ;; stop);     echo -n "Stopping zookeeper ... ";     if [ ! -f "$ZOOPIDFILE" ];     then       echo "no zookeeper to stop (could not find file $ZOOPIDFILE)";     else       $KILL $(cat "$ZOOPIDFILE");       rm "$ZOOPIDFILE";       sleep 1;       echo STOPPED;     fi;     exit 0;     ;; version);     ZOOMAIN=org.apache.zookeeper.version.VersionInfoMain;     $JAVA -cp "$CLASSPATH" $ZOOMAIN 2> /dev/null;     ;; restart);     shift;     "$0" stop ${@};     sleep 3;     "$0" start ${@};     ;; status)
+  277      isSSL="false";     clientPortAddress=`$GREP "^[[:space:]]*clientPortAddress[^[:alpha:]]" "$ZOOCFG" | sed -e 's/.*=//'`;     if ! [ $clientPortAddress ];     then 	      clientPortAddress="localhost";     fi;     clientPort=`$GREP "^[[:space:]]*clientPort[^[:alpha:]]" "$ZOOCFG" | sed -e 's/.*=//'`;     if ! [[ "$clientPort"  =~ ^[0-9]+$ ]];     then       dataDir=`$GREP "^[[:space:]]*dataDir" "$ZOOCFG" | sed -e 's/.*=//'`;       myid=`cat "$dataDir/myid" 2> /dev/null`;       if ! [[ "$myid" =~ ^[0-9]+$ ]] ; then         echo "myid could not be determined, will not able to locate clientPort in the server configs.";       else         clientPortAndAddress=`$GREP "^[[:space:]]*server.$myid=.*;.*" "$ZOOCFG" | sed -e 's/.*=//' | sed -e 's/.*;//'`;         if [ ! "$clientPortAndAddress" ] ; then           echo "Client port not found in static config file. Looking in dynamic config file.";           dynamicConfigFile=`$GREP "^[[:space:]]*dynamicConfigFile" "$ZOOCFG" | sed -e 's/.*=//'`;           clientPortAndAddress=`$GREP "^[[:space:]]*server.$myid=.*;.*" "$dynamicConfigFile" | sed -e 's/.*=//' | sed -e 's/.*;//'`;         fi;         if [ ! "$clientPortAndAddress" ] ; then           echo "Client port not found in the server configs";         else           if [[ "$clientPortAndAddress" =~ ^.*:[0-9]+ ]] ; then             if [[ "$clientPortAndAddress" =~ \[.*\]:[0-9]+ ]] ; then
+  278                clientPortAddress=`echo "$clientPortAndAddress" | sed -e 's|\[||' | sed -e 's|\]:.*||'`;             else               clientPortAddress=`echo "$clientPortAndAddress" | sed -e 's/:.*//'`;             fi;           fi;           clientPort=`echo "$clientPortAndAddress" | sed -e 's/.*://'`;         fi;       fi;     fi;     if [ ! "$clientPort" ] ; then       echo "Client port not found. Looking for secureClientPort in the static config.";       secureClientPort=`$GREP "^[[:space:]]*secureClientPort[^[:alpha:]]" "$ZOOCFG" | sed -e 's/.*=//'`;       if [ "$secureClientPort" ] ; then         isSSL="true";         clientPort=$secureClientPort;         clientPortAddress=`$GREP "^[[:space:]]*secureClientPortAddress[^[:alpha:]]" "$ZOOCFG" | sed -e 's/.*=//'`;         if ! [ $clientPortAddress ];         then             clientPortAddress="localhost";         fi;       else         echo "Unable to find either secure or unsecure client port in any configs. Terminating.";         exit 1;       fi;     fi;     echo "Client port found: $clientPort. Client address: $clientPortAddress. Client SSL: $isSSL.";     STAT=`"$JAVA" "-Dzookeeper.log.dir=${ZOO_LOG_DIR}" "-Dzookeeper.log.file=${ZOO_LOG_FILE}" \
+  279            -cp "$CLASSPATH" $CLIENT_JVMFLAGS $JVMFLAGS org.apache.zookeeper.client.FourLetterWordMain \
+  280            $clientPortAddress $clientPort srvr $isSSL 2> /dev/null    \
+  281            | $GREP Mode`;     if [ "x$STAT" = "x" ];     then       if [ "$isSSL" = "true" ] ; then         echo " ";         echo "Note: We used secureClientPort ($secureClientPort) to establish connection, but we failed. The 'status'";         echo "  command establishes a client connection to the server to execute diagnostic commands. Please make sure you";         echo "  provided all the Client SSL connection related parameters in the CLIENT_JVMFLAGS environment variable! E.g.:";         echo "  CLIENT_JVMFLAGS=\"-Dzookeeper.clientCnxnSocket=org.apache.zookeeper.ClientCnxnSocketNetty";         echo "  -Dzookeeper.ssl.trustStore.location=/tmp/clienttrust.jks -Dzookeeper.ssl.trustStore.password=password";         echo "  -Dzookeeper.ssl.keyStore.location=/tmp/client.jks -Dzookeeper.ssl.keyStore.password=password";         echo "  -Dzookeeper.client.secure=true\" ./zkServer.sh status";         echo " ";       fi;       echo "Error contacting service. It is probably not running.";       exit 1;     else       echo $STAT;       exit 0;     fi;     ;; *);     echo "Usage: $0 [--config <conf-dir>] {start|start-foreground|stop|version|restart|status|print-cmd}" >&2 esac
+  282  #!/usr/bin/env bash
+  283  # Licensed to the Apache Software Foundation (ASF) under one or more
+  284  # contributor license agreements.  See the NOTICE file distributed with
+  285  # this work for additional information regarding copyright ownership.
+  286  # The ASF licenses this file to You under the Apache License, Version 2.0
+  287  # (the "License"); you may not use this file except in compliance with
+  288  # the License.  You may obtain a copy of the License at
+  289  #
+  290  #     http://www.apache.org/licenses/LICENSE-2.0
+  291  #
+  292  # Unless required by applicable law or agreed to in writing, software
+  293  # distributed under the License is distributed on an "AS IS" BASIS,
+  294  # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  295  # See the License for the specific language governing permissions and
+  296  # limitations under the License.
+  297  #
+  298  # If this scripted is run out of /usr/bin or some other system bin directory
+  299  # it should be linked to and not copied. Things like java jar files are found
+  300  # relative to the canonical path of this script.
+  301  #
+  302  # use POSIX interface, symlink is followed automatically
+  303  ZOOBIN="${BASH_SOURCE-$0}"
+  304  ZOOBIN="$(dirname "${ZOOBIN}")"
+  305  ZOOBINDIR="$(cd "${ZOOBIN}"; pwd)"
+  306  if [ -e "$ZOOBIN/../libexec/zkEnv.sh" ]; then   . "$ZOOBINDIR"/../libexec/zkEnv.sh; else   . "$ZOOBINDIR"/zkEnv.sh; fi
+  307  # See the following page for extensive details on setting
+  308  # up the JVM to accept JMX remote management:
+  309  # http://java.sun.com/javase/6/docs/technotes/guides/management/agent.html
+  310  # by default we allow local JMX connections
+  311  if [ "x$JMXLOCALONLY" = "x" ]; then     JMXLOCALONLY=false; fi
+  312  if [ "x$JMXDISABLE" = "x" ] || [ "$JMXDISABLE" = 'false' ]; then   echo "ZooKeeper JMX enabled by default" >&2;   if [ "x$JMXPORT" = "x" ];   then
+  313      ZOOMAIN="-Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.local.only=$JMXLOCALONLY org.apache.zookeeper.server.quorum.QuorumPeerMain";   else     if [ "x$JMXAUTH" = "x" ];     then       JMXAUTH=false;     fi;     if [ "x$JMXSSL" = "x" ];     then       JMXSSL=false;     fi;     if [ "x$JMXLOG4J" = "x" ];     then       JMXLOG4J=true;     fi;     echo "ZooKeeper remote JMX Port set to $JMXPORT" >&2;     echo "ZooKeeper remote JMX authenticate set to $JMXAUTH" >&2;     echo "ZooKeeper remote JMX ssl set to $JMXSSL" >&2;     echo "ZooKeeper remote JMX log4j set to $JMXLOG4J" >&2;     if [ "x$JMXHOSTNAME" = "x" ];     then       ZOOMAIN="-Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=$JMXPORT -Dcom.sun.management.jmxremote.authenticate=$JMXAUTH -Dcom.sun.management.jmxremote.ssl=$JMXSSL -Dzookeeper.jmx.log4j.disable=$JMXLOG4J org.apache.zookeeper.server.quorum.QuorumPeerMain";     else       echo "ZooKeeper remote JMX Hostname set to $JMXHOSTNAME" >&2;       ZOOMAIN="-Dcom.sun.management.jmxremote -Djava.rmi.server.hostname=$JMXHOSTNAME -Dcom.sun.management.jmxremote.port=$JMXPORT -Dcom.sun.management.jmxremote.authenticate=$JMXAUTH -Dcom.sun.management.jmxremote.ssl=$JMXSSL -Dzookeeper.jmx.log4j.disable=$JMXLOG4J org.apache.zookeeper.server.quorum.QuorumPeerMain";     fi;   fi; else     echo "JMX disabled by user request" >&2;     ZOOMAIN="org.apache.zookeeper.server.quorum.QuorumPeerMain"; fi
+  314  if [ "x$SERVER_JVMFLAGS" != "x" ]; then     JVMFLAGS="$SERVER_JVMFLAGS $JVMFLAGS"; fi
+  315  if [ "x$2" != "x" ]; then     ZOOCFG="$ZOOCFGDIR/$2"; fi
+  316  # if we give a more complicated path to the config, don't screw around in $ZOOCFGDIR
+  317  if [ "x$(dirname "$ZOOCFG")" != "x$ZOOCFGDIR" ]; then     ZOOCFG="$2"; fi
+  318  if $cygwin; then     ZOOCFG=`cygpath -wp "$ZOOCFG"`
+  319      KILL=/bin/kill; else     KILL=kill; fi
+  320  echo "Using config: $ZOOCFG" >&2
+  321  case "$OSTYPE" in *solaris*)   GREP=/usr/xpg4/bin/grep;   ;; *)   GREP=grep;   ;; esac
+  322  ZOO_DATADIR="$($GREP "^[[:space:]]*dataDir" "$ZOOCFG" | sed -e 's/.*=//')"
+  323  ZOO_DATADIR="$(echo -e "${ZOO_DATADIR}" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+  324  ZOO_DATALOGDIR="$($GREP "^[[:space:]]*dataLogDir" "$ZOOCFG" | sed -e 's/.*=//')"
+  325  # iff autocreate is turned off and the datadirs don't exist fail
+  326  # immediately as we can't create the PID file, etc..., anyway.
+  327  if [ -n "$ZOO_DATADIR_AUTOCREATE_DISABLE" ]; then     if [ ! -d "$ZOO_DATADIR/version-2" ]; then         echo "ZooKeeper data directory is missing at $ZOO_DATADIR fix the path or run initialize";         exit 1;     fi     if [ -n "$ZOO_DATALOGDIR" ] && [ ! -d "$ZOO_DATALOGDIR/version-2" ]; then         echo "ZooKeeper txnlog directory is missing at $ZOO_DATALOGDIR fix the path or run initialize";         exit 1;     fi;     ZOO_DATADIR_AUTOCREATE="-Dzookeeper.datadir.autocreate=false"; fi
+  328  if [ -z "$ZOOPIDFILE" ]; then     if [ ! -d "$ZOO_DATADIR" ]; then         mkdir -p "$ZOO_DATADIR";     fi;     ZOOPIDFILE="$ZOO_DATADIR/zookeeper_server.pid"; else
+  329      mkdir -p "$(dirname "$ZOOPIDFILE")"; fi
+  330  if [ ! -w "$ZOO_LOG_DIR" ] ; then mkdir -p "$ZOO_LOG_DIR"; fi
+  331  ZOO_LOG_FILE=${ZOO_LOG_FILE:-zookeeper-$USER-server-$HOSTNAME.log}
+  332  _ZOO_DAEMON_OUT="$ZOO_LOG_DIR/zookeeper-$USER-server-$HOSTNAME.out"
+  333  case $1 in start)     echo  -n "Starting zookeeper ... ";     if [ -f "$ZOOPIDFILE" ]; then       if kill -0 `cat "$ZOOPIDFILE"` > /dev/null 2>&1; then          echo $command already running as process `cat "$ZOOPIDFILE"`.;          exit 1;       fi;     fi;     nohup "$JAVA" $ZOO_DATADIR_AUTOCREATE "-Dzookeeper.log.dir=${ZOO_LOG_DIR}"     "-Dzookeeper.log.file=${ZOO_LOG_FILE}"     -XX:+HeapDumpOnOutOfMemoryError -XX:OnOutOfMemoryError='kill -9 %p'     -cp "$CLASSPATH" $JVMFLAGS $ZOOMAIN "$ZOOCFG" > "$_ZOO_DAEMON_OUT" 2>&1 < /dev/null &     if [ $? -eq 0 ];     then       case "$OSTYPE" in       *solaris*)         /bin/echo "${!}\\c" > "$ZOOPIDFILE";         ;;       aix*)         /bin/echo "$!\c" > "$ZOOPIDFILE";         ;;       *)         /bin/echo -n $! > "$ZOOPIDFILE";         ;;       esac;       if [ $? -eq 0 ];       then         sleep 1;         pid=$(cat "${ZOOPIDFILE}");         if ps -p "${pid}" > /dev/null 2>&1; then           echo STARTED;         else           echo FAILED TO START;           exit 1;         fi;       else         echo FAILED TO WRITE PID;         exit 1;       fi;     else       echo SERVER DID NOT START;       exit 1;     fi;     ;; start-foreground);     ZOO_CMD=(exec "$JAVA");     if [ "${ZOO_NOEXEC}" != "" ]; then       ZOO_CMD=("$JAVA");     fi;     "${ZOO_CMD[@]}" $ZOO_DATADIR_AUTOCREATE "-Dzookeeper.log.dir=${ZOO_LOG_DIR}"     "-Dzookeeper.log.file=${ZOO_LOG_FILE}"     -XX:+HeapDumpOnOutOfMemoryError -XX:OnOutOfMemoryError='kill -9 %p'     -cp "$CLASSPATH" $JVMFLAGS $ZOOMAIN "$ZOOCFG";     ;; print-cmd);     echo "\"$JAVA\" $ZOO_DATADIR_AUTOCREATE -Dzookeeper.log.dir=\"${ZOO_LOG_DIR}\" \
+  334      -Dzookeeper.log.file=\"${ZOO_LOG_FILE}\" \
+  335      -XX:+HeapDumpOnOutOfMemoryError -XX:OnOutOfMemoryError='kill -9 %p' \
+  336      -cp \"$CLASSPATH\" $JVMFLAGS $ZOOMAIN \"$ZOOCFG\" > \"$_ZOO_DAEMON_OUT\" 2>&1 < /dev/null";     ;; stop);     echo -n "Stopping zookeeper ... ";     if [ ! -f "$ZOOPIDFILE" ];     then       echo "no zookeeper to stop (could not find file $ZOOPIDFILE)";     else       $KILL $(cat "$ZOOPIDFILE");       rm "$ZOOPIDFILE";       sleep 1;       echo STOPPED;     fi;     exit 0;     ;; version);     ZOOMAIN=org.apache.zookeeper.version.VersionInfoMain;     $JAVA -cp "$CLASSPATH" $ZOOMAIN 2> /dev/null;     ;; restart);     shift;     "$0" stop ${@};     sleep 3;     "$0" start ${@};     ;; status)
+  337      isSSL="false";     clientPortAddress=`$GREP "^[[:space:]]*clientPortAddress[^[:alpha:]]" "$ZOOCFG" | sed -e 's/.*=//'`;     if ! [ $clientPortAddress ];     then 	      clientPortAddress="localhost";     fi;     clientPort=`$GREP "^[[:space:]]*clientPort[^[:alpha:]]" "$ZOOCFG" | sed -e 's/.*=//'`;     if ! [[ "$clientPort"  =~ ^[0-9]+$ ]];     then       dataDir=`$GREP "^[[:space:]]*dataDir" "$ZOOCFG" | sed -e 's/.*=//'`;       myid=`cat "$dataDir/myid" 2> /dev/null`;       if ! [[ "$myid" =~ ^[0-9]+$ ]] ; then         echo "myid could not be determined, will not able to locate clientPort in the server configs.";       else         clientPortAndAddress=`$GREP "^[[:space:]]*server.$myid=.*;.*" "$ZOOCFG" | sed -e 's/.*=//' | sed -e 's/.*;//'`;         if [ ! "$clientPortAndAddress" ] ; then           echo "Client port not found in static config file. Looking in dynamic config file.";           dynamicConfigFile=`$GREP "^[[:space:]]*dynamicConfigFile" "$ZOOCFG" | sed -e 's/.*=//'`;           clientPortAndAddress=`$GREP "^[[:space:]]*server.$myid=.*;.*" "$dynamicConfigFile" | sed -e 's/.*=//' | sed -e 's/.*;//'`;         fi;         if [ ! "$clientPortAndAddress" ] ; then           echo "Client port not found in the server configs";         else           if [[ "$clientPortAndAddress" =~ ^.*:[0-9]+ ]] ; then             if [[ "$clientPortAndAddress" =~ \[.*\]:[0-9]+ ]] ; then
+  338                clientPortAddress=`echo "$clientPortAndAddress" | sed -e 's|\[||' | sed -e 's|\]:.*||'`;             else               clientPortAddress=`echo "$clientPortAndAddress" | sed -e 's/:.*//'`;             fi;           fi;           clientPort=`echo "$clientPortAndAddress" | sed -e 's/.*://'`;         fi;       fi;     fi;     if [ ! "$clientPort" ] ; then       echo "Client port not found. Looking for secureClientPort in the static config.";       secureClientPort=`$GREP "^[[:space:]]*secureClientPort[^[:alpha:]]" "$ZOOCFG" | sed -e 's/.*=//'`;       if [ "$secureClientPort" ] ; then         isSSL="true";         clientPort=$secureClientPort;         clientPortAddress=`$GREP "^[[:space:]]*secureClientPortAddress[^[:alpha:]]" "$ZOOCFG" | sed -e 's/.*=//'`;         if ! [ $clientPortAddress ];         then             clientPortAddress="localhost";         fi;       else         echo "Unable to find either secure or unsecure client port in any configs. Terminating.";         exit 1;       fi;     fi;     echo "Client port found: $clientPort. Client address: $clientPortAddress. Client SSL: $isSSL.";     STAT=`"$JAVA" "-Dzookeeper.log.dir=${ZOO_LOG_DIR}" "-Dzookeeper.log.file=${ZOO_LOG_FILE}" \
+  339            -cp "$CLASSPATH" $CLIENT_JVMFLAGS $JVMFLAGS org.apache.zookeeper.client.FourLetterWordMain \
+  340            $clientPortAddress $clientPort srvr $isSSL 2> /dev/null    \
+  341            | $GREP Mode`;     if [ "x$STAT" = "x" ];     then       if [ "$isSSL" = "true" ] ; then         echo " ";         echo "Note: We used secureClientPort ($secureClientPort) to establish connection, but we failed. The 'status'";         echo "  command establishes a client connection to the server to execute diagnostic commands. Please make sure you";         echo "  provided all the Client SSL connection related parameters in the CLIENT_JVMFLAGS environment variable! E.g.:";         echo "  CLIENT_JVMFLAGS=\"-Dzookeeper.clientCnxnSocket=org.apache.zookeeper.ClientCnxnSocketNetty";         echo "  -Dzookeeper.ssl.trustStore.location=/tmp/clienttrust.jks -Dzookeeper.ssl.trustStore.password=password";         echo "  -Dzookeeper.ssl.keyStore.location=/tmp/client.jks -Dzookeeper.ssl.keyStore.password=password";         echo "  -Dzookeeper.client.secure=true\" ./zkServer.sh status";         echo " ";       fi;       echo "Error contacting service. It is probably not running.";       exit 1;     else       echo $STAT;       exit 0;     fi;     ;; *);     echo "Usage: $0 [--config <conf-dir>] {start|start-foreground|stop|version|restart|status|print-cmd}" >&2 esac
+  342  #!/usr/bin/env bash
+  343  # Licensed to the Apache Software Foundation (ASF) under one or more
+  344  # contributor license agreements.  See the NOTICE file distributed with
+  345  # this work for additional information regarding copyright ownership.
+  346  # The ASF licenses this file to You under the Apache License, Version 2.0
+  347  # (the "License"); you may not use this file except in compliance with
+  348  # the License.  You may obtain a copy of the License at
+  349  #
+  350  #     http://www.apache.org/licenses/LICENSE-2.0
+  351  #
+  352  # Unless required by applicable law or agreed to in writing, software
+  353  # distributed under the License is distributed on an "AS IS" BASIS,
+  354  # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  355  # See the License for the specific language governing permissions and
+  356  # limitations under the License.
+  357  #
+  358  # If this scripted is run out of /usr/bin or some other system bin directory
+  359  # it should be linked to and not copied. Things like java jar files are found
+  360  # relative to the canonical path of this script.
+  361  #
+  362  # use POSIX interface, symlink is followed automatically
+  363  ZOOBIN="${BASH_SOURCE-$0}"
+  364  ZOOBIN="$(dirname "${ZOOBIN}")"
+  365  ZOOBINDIR="$(cd "${ZOOBIN}"; pwd)"
+  366  if [ -e "$ZOOBIN/../libexec/zkEnv.sh" ]; then   . "$ZOOBINDIR"/../libexec/zkEnv.sh; else   . "$ZOOBINDIR"/zkEnv.sh; fi
+  367  # See the following page for extensive details on setting
+  368  # up the JVM to accept JMX remote management:
+  369  # http://java.sun.com/javase/6/docs/technotes/guides/management/agent.html
+  370  # by default we allow local JMX connections
+  371  if [ "x$JMXLOCALONLY" = "x" ]; then     JMXLOCALONLY=false; fi
+  372  if [ "x$JMXDISABLE" = "x" ] || [ "$JMXDISABLE" = 'false' ]; then   echo "ZooKeeper JMX enabled by default" >&2;   if [ "x$JMXPORT" = "x" ];   then
+  373      ZOOMAIN="-Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.local.only=$JMXLOCALONLY org.apache.zookeeper.server.quorum.QuorumPeerMain";   else     if [ "x$JMXAUTH" = "x" ];     then       JMXAUTH=false;     fi;     if [ "x$JMXSSL" = "x" ];     then       JMXSSL=false;     fi;     if [ "x$JMXLOG4J" = "x" ];     then       JMXLOG4J=true;     fi;     echo "ZooKeeper remote JMX Port set to $JMXPORT" >&2;     echo "ZooKeeper remote JMX authenticate set to $JMXAUTH" >&2;     echo "ZooKeeper remote JMX ssl set to $JMXSSL" >&2;     echo "ZooKeeper remote JMX log4j set to $JMXLOG4J" >&2;     if [ "x$JMXHOSTNAME" = "x" ];     then       ZOOMAIN="-Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=$JMXPORT -Dcom.sun.management.jmxremote.authenticate=$JMXAUTH -Dcom.sun.management.jmxremote.ssl=$JMXSSL -Dzookeeper.jmx.log4j.disable=$JMXLOG4J org.apache.zookeeper.server.quorum.QuorumPeerMain";     else       echo "ZooKeeper remote JMX Hostname set to $JMXHOSTNAME" >&2;       ZOOMAIN="-Dcom.sun.management.jmxremote -Djava.rmi.server.hostname=$JMXHOSTNAME -Dcom.sun.management.jmxremote.port=$JMXPORT -Dcom.sun.management.jmxremote.authenticate=$JMXAUTH -Dcom.sun.management.jmxremote.ssl=$JMXSSL -Dzookeeper.jmx.log4j.disable=$JMXLOG4J org.apache.zookeeper.server.quorum.QuorumPeerMain";     fi;   fi; else     echo "JMX disabled by user request" >&2;     ZOOMAIN="org.apache.zookeeper.server.quorum.QuorumPeerMain"; fi
+  374  if [ "x$SERVER_JVMFLAGS" != "x" ]; then     JVMFLAGS="$SERVER_JVMFLAGS $JVMFLAGS"; fi
+  375  if [ "x$2" != "x" ]; then     ZOOCFG="$ZOOCFGDIR/$2"; fi
+  376  # if we give a more complicated path to the config, don't screw around in $ZOOCFGDIR
+  377  if [ "x$(dirname "$ZOOCFG")" != "x$ZOOCFGDIR" ]; then     ZOOCFG="$2"; fi
+  378  if $cygwin; then     ZOOCFG=`cygpath -wp "$ZOOCFG"`
+  379      KILL=/bin/kill; else     KILL=kill; fi
+  380  echo "Using config: $ZOOCFG" >&2
+  381  case "$OSTYPE" in *solaris*)   GREP=/usr/xpg4/bin/grep;   ;; *)   GREP=grep;   ;; esac
+  382  ZOO_DATADIR="$($GREP "^[[:space:]]*dataDir" "$ZOOCFG" | sed -e 's/.*=//')"
+  383  ZOO_DATADIR="$(echo -e "${ZOO_DATADIR}" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+  384  ZOO_DATALOGDIR="$($GREP "^[[:space:]]*dataLogDir" "$ZOOCFG" | sed -e 's/.*=//')"
+  385  # iff autocreate is turned off and the datadirs don't exist fail
+  386  # immediately as we can't create the PID file, etc..., anyway.
+  387  if [ -n "$ZOO_DATADIR_AUTOCREATE_DISABLE" ]; then     if [ ! -d "$ZOO_DATADIR/version-2" ]; then         echo "ZooKeeper data directory is missing at $ZOO_DATADIR fix the path or run initialize";         exit 1;     fi     if [ -n "$ZOO_DATALOGDIR" ] && [ ! -d "$ZOO_DATALOGDIR/version-2" ]; then         echo "ZooKeeper txnlog directory is missing at $ZOO_DATALOGDIR fix the path or run initialize";         exit 1;     fi;     ZOO_DATADIR_AUTOCREATE="-Dzookeeper.datadir.autocreate=false"; fi
+  388  if [ -z "$ZOOPIDFILE" ]; then     if [ ! -d "$ZOO_DATADIR" ]; then         mkdir -p "$ZOO_DATADIR";     fi;     ZOOPIDFILE="$ZOO_DATADIR/zookeeper_server.pid"; else
+  389      mkdir -p "$(dirname "$ZOOPIDFILE")"; fi
+  390  if [ ! -w "$ZOO_LOG_DIR" ] ; then mkdir -p "$ZOO_LOG_DIR"; fi
+  391  ZOO_LOG_FILE=${ZOO_LOG_FILE:-zookeeper-$USER-server-$HOSTNAME.log}
+  392  _ZOO_DAEMON_OUT="$ZOO_LOG_DIR/zookeeper-$USER-server-$HOSTNAME.out"
+  393  case $1 in start)     echo  -n "Starting zookeeper ... ";     if [ -f "$ZOOPIDFILE" ]; then       if kill -0 `cat "$ZOOPIDFILE"` > /dev/null 2>&1; then          echo $command already running as process `cat "$ZOOPIDFILE"`.;          exit 1;       fi;     fi;     nohup "$JAVA" $ZOO_DATADIR_AUTOCREATE "-Dzookeeper.log.dir=${ZOO_LOG_DIR}"     "-Dzookeeper.log.file=${ZOO_LOG_FILE}"     -XX:+HeapDumpOnOutOfMemoryError -XX:OnOutOfMemoryError='kill -9 %p'     -cp "$CLASSPATH" $JVMFLAGS $ZOOMAIN "$ZOOCFG" > "$_ZOO_DAEMON_OUT" 2>&1 < /dev/null &     if [ $? -eq 0 ];     then       case "$OSTYPE" in       *solaris*)         /bin/echo "${!}\\c" > "$ZOOPIDFILE";         ;;       aix*)         /bin/echo "$!\c" > "$ZOOPIDFILE";         ;;       *)         /bin/echo -n $! > "$ZOOPIDFILE";         ;;       esac;       if [ $? -eq 0 ];       then         sleep 1;         pid=$(cat "${ZOOPIDFILE}");         if ps -p "${pid}" > /dev/null 2>&1; then           echo STARTED;         else           echo FAILED TO START;           exit 1;         fi;       else         echo FAILED TO WRITE PID;         exit 1;       fi;     else       echo SERVER DID NOT START;       exit 1;     fi;     ;; start-foreground);     ZOO_CMD=(exec "$JAVA");     if [ "${ZOO_NOEXEC}" != "" ]; then       ZOO_CMD=("$JAVA");     fi;     "${ZOO_CMD[@]}" $ZOO_DATADIR_AUTOCREATE "-Dzookeeper.log.dir=${ZOO_LOG_DIR}"     "-Dzookeeper.log.file=${ZOO_LOG_FILE}"     -XX:+HeapDumpOnOutOfMemoryError -XX:OnOutOfMemoryError='kill -9 %p'     -cp "$CLASSPATH" $JVMFLAGS $ZOOMAIN "$ZOOCFG";     ;; print-cmd);     echo "\"$JAVA\" $ZOO_DATADIR_AUTOCREATE -Dzookeeper.log.dir=\"${ZOO_LOG_DIR}\" \
+  394      -Dzookeeper.log.file=\"${ZOO_LOG_FILE}\" \
+  395      -XX:+HeapDumpOnOutOfMemoryError -XX:OnOutOfMemoryError='kill -9 %p' \
+  396      -cp \"$CLASSPATH\" $JVMFLAGS $ZOOMAIN \"$ZOOCFG\" > \"$_ZOO_DAEMON_OUT\" 2>&1 < /dev/null";     ;; stop);     echo -n "Stopping zookeeper ... ";     if [ ! -f "$ZOOPIDFILE" ];     then       echo "no zookeeper to stop (could not find file $ZOOPIDFILE)";     else       $KILL $(cat "$ZOOPIDFILE");       rm "$ZOOPIDFILE";       sleep 1;       echo STOPPED;     fi;     exit 0;     ;; version);     ZOOMAIN=org.apache.zookeeper.version.VersionInfoMain;     $JAVA -cp "$CLASSPATH" $ZOOMAIN 2> /dev/null;     ;; restart);     shift;     "$0" stop ${@};     sleep 3;     "$0" start ${@};     ;; status)
+  397      isSSL="false";     clientPortAddress=`$GREP "^[[:space:]]*clientPortAddress[^[:alpha:]]" "$ZOOCFG" | sed -e 's/.*=//'`;     if ! [ $clientPortAddress ];     then 	      clientPortAddress="localhost";     fi;     clientPort=`$GREP "^[[:space:]]*clientPort[^[:alpha:]]" "$ZOOCFG" | sed -e 's/.*=//'`;     if ! [[ "$clientPort"  =~ ^[0-9]+$ ]];     then       dataDir=`$GREP "^[[:space:]]*dataDir" "$ZOOCFG" | sed -e 's/.*=//'`;       myid=`cat "$dataDir/myid" 2> /dev/null`;       if ! [[ "$myid" =~ ^[0-9]+$ ]] ; then         echo "myid could not be determined, will not able to locate clientPort in the server configs.";       else         clientPortAndAddress=`$GREP "^[[:space:]]*server.$myid=.*;.*" "$ZOOCFG" | sed -e 's/.*=//' | sed -e 's/.*;//'`;         if [ ! "$clientPortAndAddress" ] ; then           echo "Client port not found in static config file. Looking in dynamic config file.";           dynamicConfigFile=`$GREP "^[[:space:]]*dynamicConfigFile" "$ZOOCFG" | sed -e 's/.*=//'`;           clientPortAndAddress=`$GREP "^[[:space:]]*server.$myid=.*;.*" "$dynamicConfigFile" | sed -e 's/.*=//' | sed -e 's/.*;//'`;         fi;         if [ ! "$clientPortAndAddress" ] ; then           echo "Client port not found in the server configs";         else           if [[ "$clientPortAndAddress" =~ ^.*:[0-9]+ ]] ; then             if [[ "$clientPortAndAddress" =~ \[.*\]:[0-9]+ ]] ; then
+  398                clientPortAddress=`echo "$clientPortAndAddress" | sed -e 's|\[||' | sed -e 's|\]:.*||'`;             else               clientPortAddress=`echo "$clientPortAndAddress" | sed -e 's/:.*//'`;             fi;           fi;           clientPort=`echo "$clientPortAndAddress" | sed -e 's/.*://'`;         fi;       fi;     fi;     if [ ! "$clientPort" ] ; then       echo "Client port not found. Looking for secureClientPort in the static config.";       secureClientPort=`$GREP "^[[:space:]]*secureClientPort[^[:alpha:]]" "$ZOOCFG" | sed -e 's/.*=//'`;       if [ "$secureClientPort" ] ; then         isSSL="true";         clientPort=$secureClientPort;         clientPortAddress=`$GREP "^[[:space:]]*secureClientPortAddress[^[:alpha:]]" "$ZOOCFG" | sed -e 's/.*=//'`;         if ! [ $clientPortAddress ];         then             clientPortAddress="localhost";         fi;       else         echo "Unable to find either secure or unsecure client port in any configs. Terminating.";         exit 1;       fi;     fi;     echo "Client port found: $clientPort. Client address: $clientPortAddress. Client SSL: $isSSL.";     STAT=`"$JAVA" "-Dzookeeper.log.dir=${ZOO_LOG_DIR}" "-Dzookeeper.log.file=${ZOO_LOG_FILE}" \
+  399            -cp "$CLASSPATH" $CLIENT_JVMFLAGS $JVMFLAGS org.apache.zookeeper.client.FourLetterWordMain \
+  400            $clientPortAddress $clientPort srvr $isSSL 2> /dev/null    \
+  401            | $GREP Mode`;     if [ "x$STAT" = "x" ];     then       if [ "$isSSL" = "true" ] ; then         echo " ";         echo "Note: We used secureClientPort ($secureClientPort) to establish connection, but we failed. The 'status'";         echo "  command establishes a client connection to the server to execute diagnostic commands. Please make sure you";         echo "  provided all the Client SSL connection related parameters in the CLIENT_JVMFLAGS environment variable! E.g.:";         echo "  CLIENT_JVMFLAGS=\"-Dzookeeper.clientCnxnSocket=org.apache.zookeeper.ClientCnxnSocketNetty";         echo "  -Dzookeeper.ssl.trustStore.location=/tmp/clienttrust.jks -Dzookeeper.ssl.trustStore.password=password";         echo "  -Dzookeeper.ssl.keyStore.location=/tmp/client.jks -Dzookeeper.ssl.keyStore.password=password";         echo "  -Dzookeeper.client.secure=true\" ./zkServer.sh status";         echo " ";       fi;       echo "Error contacting service. It is probably not running.";       exit 1;     else       echo $STAT;       exit 0;     fi;     ;; *);     echo "Usage: $0 [--config <conf-dir>] {start|start-foreground|stop|version|restart|status|print-cmd}" >&2 esac
+  402  #!/bin/bash
+  403  # Licensed to the Apache Software Foundation (ASF) under one or more
+  404  # contributor license agreements.  See the NOTICE file distributed with
+  405  # this work for additional information regarding copyright ownership.
+  406  # The ASF licenses this file to You under the Apache License, Version 2.0
+  407  # (the "License"); you may not use this file except in compliance with
+  408  # the License.  You may obtain a copy of the License at
+  409  #
+  410  #    http://www.apache.org/licenses/LICENSE-2.0
+  411  #
+  412  # Unless required by applicable law or agreed to in writing, software
+  413  # distributed under the License is distributed on an "AS IS" BASIS,
+  414  # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  415  # See the License for the specific language governing permissions and
+  416  # limitations under the License.
+  417  if [ $# -lt 1 ]; then 	echo "USAGE: $0 [-daemon] zookeeper.properties"; 	exit 1; fi
+  418  #!/bin/bash
+  419  # Licensed to the Apache Software Foundation (ASF) under one or more
+  420  # contributor license agreements.  See the NOTICE file distributed with
+  421  # this work for additional information regarding copyright ownership.
+  422  # The ASF licenses this file to You under the Apache License, Version 2.0
+  423  # (the "License"); you may not use this file except in compliance with
+  424  # the License.  You may obtain a copy of the License at
+  425  #
+  426  #    http://www.apache.org/licenses/LICENSE-2.0
+  427  #
+  428  # Unless required by applicable law or agreed to in writing, software
+  429  # distributed under the License is distributed on an "AS IS" BASIS,
+  430  # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  431  # See the License for the specific language governing permissions and
+  432  # limitations under the License.
+  433  if [ $# -lt 1 ]; then 	echo "USAGE: $0 [-daemon] server.properties [--override property=value]*"; 	exit 1; fi
+  434  #!/bin/bash
+  435  # Licensed to the Apache Software Foundation (ASF) under one or more
+  436  # contributor license agreements.  See the NOTICE file distributed with
+  437  # this work for additional information regarding copyright ownership.
+  438  # The ASF licenses this file to You under the Apache License, Version 2.0
+  439  # (the "License"); you may not use this file except in compliance with
+  440  # the License.  You may obtain a copy of the License at
+  441  # 
+  442  #    http://www.apache.org/licenses/LICENSE-2.0
+  443  # 
+  444  # Unless required by applicable law or agreed to in writing, software
+  445  # distributed under the License is distributed on an "AS IS" BASIS,
+  446  # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  447  # See the License for the specific language governing permissions and
+  448  # limitations under the License.
+  449  exec $(dirname $0)/kafka-run-class.sh org.apache.kafka.tools.TopicCommand "$@"
+  450  #!/bin/bash
+  451  # Licensed to the Apache Software Foundation (ASF) under one or more
+  452  # contributor license agreements.  See the NOTICE file distributed with
+  453  # this work for additional information regarding copyright ownership.
+  454  # The ASF licenses this file to You under the Apache License, Version 2.0
+  455  # (the "License"); you may not use this file except in compliance with
+  456  # the License.  You may obtain a copy of the License at
+  457  # 
+  458  #    http://www.apache.org/licenses/LICENSE-2.0
+  459  # 
+  460  # Unless required by applicable law or agreed to in writing, software
+  461  # distributed under the License is distributed on an "AS IS" BASIS,
+  462  # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  463  # See the License for the specific language governing permissions and
+  464  # limitations under the License.
+  465  exec $(dirname $0)/kafka-run-class.sh org.apache.kafka.tools.TopicCommand "$@"
+  466  wget https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -O ~/.local/bin/yt-dlp
+  467  chmod a+rx ~/.local/bin/yt-dlp
+  468  wget https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -O ~/.local/bin/yt-dlp
+  469  chmod a+rx ~/.local/bin/yt-dlp
+  470  ffmpeg -i "https://northeurope1-mediap.svc.ms/transform/videomanifest?provider=spo&inputFormat=mp4&cs=fFNQTw&correlationId=1d8989a1-20cd-b000-cdbf-b78e9538bfa5&docid=https%3A%2F%2Fmohetn-my.sharepoint.com%2Fpersonal%2Friadh_zaafrani_isi_utm_tn%2F_api%2Fv2.0%2Fdrives%2Fb%21F98OgMdNRUmTJuvQQ2wrnUuixWYZXx9BrZubThXSaGO6vnQAKOnMTbAoKze7_NQA%2Fitems%2F01MXDJS5LJGJXBG7JEW5CYOVU3PFBN2LSQ%3Ftempauth%3Dv1.eyJzaXRlaWQiOiI4MDBlZGYxNy00ZGM3LTQ5NDUtOTMyNi1lYmQwNDM2YzJiOWQiLCJhdWQiOiIwMDAwMDAwMy0wMDAwLTBmZjEtY2UwMC0wMDAwMDAwMDAwMDAvbW9oZXRuLW15LnNoYXJlcG9pbnQuY29tQGRiZDY2NjRkLTRlYjktNDZlYi05OWQ4LTVjNDNiYTE1M2M2MSIsImV4cCI6IjE3NDE3MzgxMjIifQ.CgoKBHNuaWQSAjI5EgsI-PiTo7m08D0QBRoOMjQuMjAwLjE3MC4xMzkiFG1pY3Jvc29mdC5zaGFyZXBvaW50KixHaFpYdXhrR1dZZUR1Q0ord2U0dDRQNWR5a2I2RlBhdzEwaE1rRlZQSXdJPTDAATgBQhChiYkdzSAAsM2_t46VOL-lShBoYXNoZWRwcm9vZnRva2VuUghbImttc2kiXWIEdHJ1ZWokMDAyZjdjNTktNDc1Ny04NzFhLTJiZGItODAwZmU3ZGNiZWZmcikwaC5mfG1lbWJlcnNoaXB8MTAwMzIwMDQ0YmQ3NDRkMEBsaXZlLmNvbXoBMMIBLzAjLmZ8bWVtYmVyc2hpcHxhb3VhZGkuYW5pc0BldHVkaWFudC1pc2kudXRtLnRuyAEB.df8gmLkJs6hfwnrmgdifsiQlMeXsiwLcoXkqgezRLIw%26version%3DPublished&psi=5da7aafa-88e6-49f6-b436-4561e6dc59b2&enhanceAudio=true&cTag=%22c%3A%7B136E3269-247D-45B7-8756-9B7942DD2E50%7D%2C2%22&action=Access&part=index&format=dash" -codec copy FilenameYouWant.mp4
+  471  docker --version
+  472  doker run
+  473  docker compose -d
+  474  docker compose 
+  475  sudo systemctl start docker
+  476  docker run hello-world
+  477  docker ps -a
+  478  docker start my-nodejs-container
+  479  docker run -d --name mongo-container mongo:latest
+  480  docker ps
+  481  docker run 
+  482  docker inspect my-nodejs-container | grep "IPAddress"
+  483  docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' my-nodejs-container
+  484  docker ps
+  485  history > mon_historique.txt
